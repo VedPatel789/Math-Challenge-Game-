@@ -1,0 +1,47 @@
+void menu() {
+    printf("\nMAIN MENU\n");
+    printf("1 Play Game\n");
+    printf("2 Leaderboard\n");
+    printf("3 Exit\n");
+    printf("Choice: ");
+}
+
+int main() {
+    srand(time(NULL));
+
+    printf("Enter Player Name: ");
+    scanf("%s", p.name);
+
+    int choice;
+
+    while (1) {
+        menu();
+        scanf("%d", &choice);
+
+        if (choice == 3) {
+            printf("Exiting game...\n");
+            break;
+        }
+
+        if (choice == 2) {
+            showLeaderboard();
+            continue;
+        }
+
+        if (choice == 1) {
+            int level;
+
+            printf("\nSelect Difficulty\n");
+            printf("1 Easy\n2 Medium\n3 Hard\n4 Extreme\n0 Back\n");
+            printf("Choice: ");
+            scanf("%d", &level);
+
+            if (level == 0) continue;
+
+            playGame(level);
+        }
+    }
+
+    printf("Thank you for playing\n");
+    return 0;
+}
